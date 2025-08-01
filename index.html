@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Latihan Soal JFT Basic - 60 Soal (Dengan Nilai & Tampilan Menarik)</title>
+  <style>
+    /* Reset dan font */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+      margin: 0; padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      align-items: flex-start;
+      padding: 30px 15px;
+      color: #333;
+    }
+
+    .container {
+      background: #fff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #004d99;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    #progress {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+      text-align: right;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .question {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 20px;
+      line-height: 1.3;
+      color: #222;
+      min-height: 60px;
+    }
+
+    .answers label {
+      display: block;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 17px;
+      background: #fafafa;
+      user-select: none;
+      box-shadow: inset 0 0 5px #f0f0f0;
+    }
+
+    /* Saat radio dipilih */
+    .answers input[type="radio"]:checked + label {
+      border-color: #2a7ae2;
+      background: #d0e1ff;
+      box-shadow: 0 0 8px #2a7ae2aa;
+      color: #003d99;
+      font-weight: 700;
+    }
+
+    /* Hover efek */
+    .answers label:hover {
+      background: #e4ecff;
+      border-color: #4a90e2;
+      box-shadow: 0 0 6px #4a90e2aa;
+    }
+
+    /* Sembunyikan radio */
+    .answers input[type="radio"] {
+      display: none;
+    }
+
+    #next-btn {
+      display: block;
+      width: 100%;
+      background-color: #2a7ae2;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 25px;
+      box-shadow: 0 5px 12px #1d55b3aa;
+      user-select: none;
+    }
+
+    #next-btn:hover {
+      background-color: #1857c2;
+      box-shadow: 0 6px 14px #144595cc;
+    }
+
+    #result {
+      background: #fdfdfd;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(42, 122, 226, 0.2);
+      padding: 25px 30px;
+      margin-top: 20px;
+      color: #2a2a2a;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    #result h2 {
+      margin-top: 0;
+      color: #2a7ae2;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-align: center;
+      letter-spacing: 0.8px;
+    }
+
+    #result p {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .wrong-item {
+      background: #fff4f4;
+      border-left: 6px solid #e25252;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .wrong-item strong {
+      color: #b00000;
+    }
+
+    .wrong-item br {
+      margin-bottom: 6px;
+    }
+
+    #result button {
+      display: block;
+      margin: 0 auto;
+      background-color: #2a7ae2;
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 12px #1d55b3aa;
+      user-select: none;
+    }
+
+    #result button:hover {
+      background-color: #1857c2;
+      box-shadow: 0 6px 14px #144595cc;
+    }
+
+    /* Responsive */
+    @media(max-width: 480px) {
+      .container {
+        padding: 20px 25px;
+      }
+      .question {
+        font-size: 18px;
+      }
+      .answers label {
+        font-size: 15px;
+        padding: 10px 14px;
+      }
+      #next-btn {
+        font-size: 16px;
+        padding: 13px;
+      }
+      #result p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Latihan Soal JFT Basic - 60 Soal</h1>
+    <div id="progress"></div>
+    <div id="quiz-container"></div>
+    <button id="next-btn">Soal Berikutnya</button>
+    <div id="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      // (Soal sama seperti sebelumnya, saya potong agar tidak terlalu panjang di sini)
+      { question: "1. この言葉の意味は何ですか？「勉強」", options: ["Belajar", "Makan", "Tidur", "Bermain"], answer: 0 },
+      { question: "2. 「雨」が意味するのは？", options: ["Matahari", "Hujan", "Angin", "Salju"], answer: 1 },
+      { question: "3. 「友達」はどれですか？", options: ["Teman", "Musuh", "Guru", "Adik"], answer: 0 },
+      { question: "4. 「食べる」の意味は？", options: ["Minum", "Berjalan", "Makan", "Tidur"], answer: 2 },
+      { question: "5. 「犬」は何の動物？", options: ["Kucing", "Burung", "Anjing", "Kuda"], answer: 2 },
+      { question: "6. 「学校」の意味は？", options: ["Sekolah", "Rumah", "Kantor", "Toko"], answer: 0 },
+      { question: "7. 「日本語」は何を指しますか？", options: ["Bahasa Jepang", "Bahasa Inggris", "Bahasa Cina", "Bahasa Korea"], answer: 0 },
+      { question: "8. 「買う」の意味は？", options: ["Jual", "Beli", "Lihat", "Dengar"], answer: 1 },
+      { question: "9. 「水」は何ですか？", options: ["Air", "Api", "Tanah", "Udara"], answer: 0 },
+      { question: "10. 「先生」は誰ですか？", options: ["Guru", "Murid", "Dokter", "Polisi"], answer: 0 },
+      { question: "11. 「休み」は何ですか？", options: ["Libur", "Kerja", "Makan", "Tidur"], answer: 0 },
+      { question: "12. 「車」は何の乗り物？", options: ["Sepeda", "Mobil", "Motor", "Kereta"], answer: 1 },
+      { question: "13. 「歩く」の意味は？", options: ["Lari", "Berjalan", "Melompat", "Duduk"], answer: 1 },
+      { question: "14. 「新しい」はどういう意味？", options: ["Baru", "Lama", "Besar", "Kecil"], answer: 0 },
+      { question: "15. 「高い」の意味は？", options: ["Tinggi / Mahal", "Pendek / Murah", "Cepat", "Lambat"], answer: 0 },
+      { question: "16. 「早い」は何を意味しますか？", options: ["Cepat", "Lambat", "Kuat", "Lemah"], answer: 0 },
+      { question: "17. 「黒い」はどんな色？", options: ["Hitam", "Putih", "Merah", "Biru"], answer: 0 },
+      { question: "18. 「話す」の意味は？", options: ["Berbicara", "Mendengar", "Melihat", "Menulis"], answer: 0 },
+      { question: "19. 「買い物」は何をしますか？", options: ["Belanja", "Memasak", "Membersihkan", "Bekerja"], answer: 0 },
+      { question: "20. 「空」は何を意味しますか？", options: ["Langit", "Tanah", "Air", "Api"], answer: 0 },
+
+      { question: "21. 正しい助詞を選んでください。「私は学校___行きます。」", options: ["を", "に", "で", "が"], answer: 1 },
+      { question: "22. 「猫___魚を食べます。」正しい助詞は？", options: ["が", "に", "で", "を"], answer: 3 },
+      { question: "23. 「明日、友達___会います。」正しい助詞は？", options: ["で", "に", "を", "が"], answer: 1 },
+      { question: "24. 「図書館で本___読みます。」正しい助詞は？", options: ["を", "に", "が", "で"], answer: 0 },
+      { question: "25. 正しい文に直してください。 「私わ先生です。」", options: ["私も先生です。", "私は先生です。", "私わ先生です。", "私が先生です。"], answer: 1 },
+      { question: "26. 「〜たい」形は何を表しますか？", options: ["Keinginan", "Kemampuan", "Perintah", "Larangan"], answer: 0 },
+      { question: "27. 「行きます」と「行きました」の違いは？", options: ["Masa depan dan masa lalu", "Pertanyaan dan jawaban", "Kata kerja dan kata benda", "Kalimat positif dan negatif"], answer: 0 },
+      { question: "28. 「〜ません」形は何を表しますか？", options: ["Negasi (tidak)", "Pertanyaan", "Keinginan", "Perintah"], answer: 0 },
+      { question: "29. 正しい形にしてください。 「私は映画___見ます。」", options: ["が", "を", "に", "で"], answer: 1 },
+      { question: "30. 「〜てください」の意味は？", options: ["Permintaan", "Larangan", "Kemungkinan", "Keinginan"], answer: 0 },
+      { question: "31. 「この本は面白い___、あまり読まれません。」正しい助詞は？", options: ["が", "で", "を", "に"], answer: 0 },
+      { question: "32. 「〜ています」は何を表しますか？", options: ["Sedang berlangsung", "Masa lalu", "Masa depan", "Keinginan"], answer: 0 },
+      { question: "33. 「〜たことがある」の意味は？", options: ["Pernah melakukan", "Sedang melakukan", "Akan melakukan", "Tidak melakukan"], answer: 0 },
+      { question: "34. 「ここ___駅まで歩きます。」正しい助詞は？", options: ["まで", "から", "へ", "に"], answer: 3 },
+      { question: "35. 「〜から」と「〜ので」の違いは？", options: ["Sebab dan alasan", "Tujuan dan sebab", "Waktu dan tempat", "Kemampuan dan keinginan"], answer: 0 },
+
+      { question: "36. 次の文を読んでください。\n「今日はとても暑いです。私は冷たい飲み物を飲みました。」\n質問: 今日はどんな天気ですか？", options: ["寒い", "暑い", "涼しい", "雨"], answer: 1 },
+      { question: "37. 「山田さんは昨日映画を見ました。映画は面白かったです。」\n質問: 山田さんは昨日何をしましたか？", options: ["映画を見た", "本を読んだ", "買い物した", "寝た"], answer: 0 },
+      { question: "38. 「このレストランはとても人気があります。予約が必要です。」\n質問: このレストランはどうですか？", options: ["人気がある", "人気がない", "安い", "高い"], answer: 0 },
+      { question: "39. 「毎朝七時に起きます。そして、朝ごはんを食べます。」\n質問: 毎朝何時に起きますか？", options: ["六時", "七時", "八時", "九時"], answer: 1 },
+      { question: "40. 「昨日は雨が降りました。外に出ませんでした。」\n質問: 昨日の天気はどうでしたか？", options: ["晴れ", "雨", "雪", "風"], answer: 1 },
+      { question: "41. 「田中さんは日本に三年住んでいます。」\n質問: 田中さんはどのくらい日本に住んでいますか？", options: ["一年", "二年", "三年", "四年"], answer: 2 },
+      { question: "42. 「この本は難しいです。でも、面白いです。」\n質問: この本はどうですか？", options: ["難しいけど面白い", "簡単で面白い", "難しいしつまらない", "簡単でつまらない"], answer: 0 },
+      { question: "43. 「駅から家まで歩きます。時間は30分かかります。」\n質問: 駅から家まで何分かかりますか？", options: ["15分", "20分", "30分", "45分"], answer: 2 },
+      { question: "44. 「日本語を勉強しています。来年日本に行きます。」\n質問: 来年何をしますか？", options: ["日本に行く", "日本語をやめる", "日本に帰る", "日本に住む"], answer: 0 },
+      { question: "45. 「この店は安いです。新しい服がたくさんあります。」\n質問: この店はどうですか？", options: ["安くて服が多い", "高くて服が少ない", "安くて服が少ない", "高くて服が多い"], answer: 0 },
+      { question: "46. 「毎日運動します。健康にいいです。」\n質問: 毎日何をしますか？", options: ["運動", "勉強", "料理", "仕事"], answer: 0 },
+      { question: "47. 「昨日のパーティーは楽しかったです。」\n質問: 昨日のパーティーはどうでしたか？", options: ["楽しかった", "つまらなかった", "疲れた", "悲しかった"], answer: 0 },
+      { question: "48. 「来週試験があります。今、勉強しています。」\n質問: 来週何がありますか？", options: ["試験", "旅行", "休み", "仕事"], answer: 0 },
+      { question: "49. 「この映画は面白いです。友達も見ました。」\n質問: この映画はどうですか？", options: ["面白い", "つまらない", "怖い", "悲しい"], answer: 0 },
+      { question: "50. 「夏は暑いです。海に行きます。」\n質問: 夏に何をしますか？", options: ["海に行く", "山に行く", "旅行する", "家にいる"], answer: 0 },
+
+      { question: "51. 聞いてください：田中さんは毎日何時に起きますか？\nA: 6時\nB: 7時\nC: 8時\nD: 9時", options: ["6時", "7時", "8時", "9時"], answer: 1 },
+      { question: "52. 聞いてください：今日は何をしますか？\nA: 買い物\nB: 勉強\nC: 運動\nD: 仕事", options: ["買い物", "勉強", "運動", "仕事"], answer: 1 },
+      { question: "53. 聞いてください：駅までどうやって行きますか？\nA: バス\nB: 車\nC: 電車\nD: 自転車", options: ["バス", "車", "電車", "自転車"], answer: 2 },
+      { question: "54. 聞いてください：昨日の天気はどうでしたか？\nA: 晴れ\nB: 雨\nC: 雪\nD: くもり", options: ["晴れ", "雨", "雪", "くもり"], answer: 1 },
+      { question: "55. 聞いてください：誰が電話しましたか？\nA: 田中さん\nB: 山田さん\nC: 鈴木さん\nD: 佐藤さん", options: ["田中さん", "山田さん", "鈴木さん", "佐藤さん"], answer: 0 },
+      { question: "56. 聞いてください：何を食べましたか？\nA: パン\nB: ご飯\nC: うどん\nD: そば", options: ["パン", "ご飯", "うどん", "そば"], answer: 1 },
+      { question: "57. 聞いてください：どこで会いますか？\nA: 駅\nB: 学校\nC: 公園\nD: レストラン", options: ["駅", "学校", "公園", "レストラン"], answer: 2 },
+      { question: "58. 聞いてください：誰と行きますか？\nA: 友達\nB: 家族\nC: 先生\nD: 一人", options: ["友達", "家族", "先生", "一人"], answer: 0 },
+      { question: "59. 聞いてください：何時に帰りますか？\nA: 5時\nB: 6時\nC: 7時\nD: 8時", options: ["5時", "6時", "7時", "8時"], answer: 2 },
+      { question: "60. 聞いてください：今日は何曜日ですか？\nA: 月曜日\nB: 火曜日\nC: 水曜日\nD: 木曜日", options: ["月曜日", "火曜日", "水曜日", "木曜日"], answer: 0 }
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = [];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const nextBtn = document.getElementById('next-btn');
+    const progress = document.getElementById('progress');
+    const resultDiv = document.getElementById('result');
+
+    function showQuestion() {
+      const q = quizData[currentIndex];
+      progress.textContent = `Soal ${currentIndex + 1} dari ${quizData.length}`;
+      let html = `<div class="question">${q.question.replace(/\n/g,"<br>")}</div><div class="answers">`;
+      q.options.forEach((opt, i) => {
+        html += `<input type="radio" name="answer" id="ans${i}" value="${i}"><label for="ans${i}">${opt}</label>`;
+      });
+      html += `</div>`;
+      quizContainer.innerHTML = html;
+    }
+
+    function showResult() {
+      const total = quizData.length;
+      let correctCount = 0;
+      let wrongItemsHtml = '';
+
+      userAnswers.forEach((ans, i) => {
+        if (ans === quizData[i].answer) {
+          correctCount++;
+        } else {
+          const q = quizData[i];
+          wrongItemsHtml += `
+            <div class="wrong-item">
+              <strong>Soal ${i+1}:</strong> ${q.question.replace(/\n/g,"<br>")}<br>
+              Jawaban Anda: ${q.options[ans] || '(Tidak menjawab)'}<br>
+              Jawaban Benar: ${q.options[q.answer]}
+            </div>
+          `;
+        }
+      });
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      progress.style.display = 'none';
+
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <h2>Hasil Latihan</h2>
+        <p>Skor Anda: <strong>${correctCount} / ${total}</strong></p>
+        ${wrongItemsHtml ? `<h3>Soal yang salah:</h3>${wrongItemsHtml}` : '<p>Selamat! Semua jawaban benar.</p>'}
+        <button onclick="restartQuiz()">Coba Lagi</button>
+      `;
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      userAnswers = [];
+      resultDiv.style.display = 'none';
+      quizContainer.style.display = '';
+      nextBtn.style.display = '';
+      progress.style.display = '';
+      showQuestion();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      if (!selected) {
+        alert('Silakan pilih jawaban terlebih dahulu!');
+        return;
+      }
+
+      userAnswers[currentIndex] = parseInt(selected.value);
+      currentIndex++;
+
+      if (currentIndex >= quizData.length) {
+        showResult();
+      } else {
+        showQuestion();
+      }
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>
